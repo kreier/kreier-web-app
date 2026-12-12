@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kreier-gc — VM Control &amp; Status</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>kreier-gc</h1>
+        <p class="subtitle">GCP e2-medium VM &amp; <code>kreier/status</code> Host</p>
+      </div>
+      <div class="auth-controls">
+        <span id="user-email" class="user-email hidden"></span>
+        <button id="sign-in-btn" class="btn btn-primary">Sign in with Google</button>
+        <button id="sign-out-btn" class="btn btn-secondary hidden">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="alert-banner" class="alert hidden" role="alert"></div>
+
+      <section id="logged-out-card" class="card">
+        <h2>Authentication Required</h2>
+        <p>
+          Sign in with an authorized Google account to view the live status of the
+          <code>e2-medium</code> VM and start or shut it down.
+        </p>
+      </section>
+
+      <section id="dashboard-card" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h2 id="vm-name">Compute Engine VM</h2>
+            <p class="muted" id="vm-meta">Loading instance details...</p>
+          </div>
+          <span id="vm-status-badge" class="status-badge status-unknown">UNKNOWN</span>
+        </div>
+
+        <dl class="details-grid">
+          <div class="detail-item">
+            <dt>Zone</dt>
+            <dd id="vm-zone">—</dd>
+          </div>
+          <div class="detail-item">
+            <dt>Machine Type</dt>
+            <dd id="vm-machine-type">—</dd>
+          </div>
+          <div class="detail-item">
+            <dt>External IP</dt>
+            <dd id="vm-external-ip">—</dd>
+          </div>
+          <div class="detail-item">
+            <dt>Internal IP</dt>
+            <dd id="vm-internal-ip">—</dd>
+          </div>
+          <div class="detail-item">
+            <dt>Last Started</dt>
+            <dd id="vm-last-start">—</dd>
+          </div>
+          <div class="detail-item">
+            <dt>Last Stopped</dt>
+            <dd id="vm-last-stop">—</dd>
+          </div>
+        </dl>
+
+        <div class="actions">
+          <button id="start-btn" class="btn btn-success" disabled>Start VM</button>
+          <button id="stop-btn" class="btn btn-danger" disabled>Shut Down VM</button>
+          <button id="refresh-btn" class="btn btn-secondary">Refresh</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Hosted on Firebase Hosting (<code>kreier-gc.web.app</code>)</span>
+      <span>Container: <code>kreier/status</code></span>
+    </footer>
+  </div>
+
+  <!-- Optional local-dev fallback; Firebase Hosting serves /__/firebase/init.json automatically -->
+  <script src="/firebase-config.js" onerror="this.remove()"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
